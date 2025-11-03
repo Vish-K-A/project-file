@@ -1,0 +1,60 @@
+{% extends 'pages/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    
+    {# Change title based on context #}
+    {% if interview %}
+        <h2 class="form-title">Edit: {{ interview.title }}</h2>
+        <p class="form-subtitle">Update the structure and requirements for this interview.</p>
+    {% else %}
+        <h2 class="form-title">Create a New Interview Outline</h2>
+        <p class="form-subtitle">Define the structure and requirements for the interview process.</p>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {# ... (all your form fields remain exactly the same) ... #}
+        
+        <div class="form-field">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            {% if form.title.errors %}<div class="form-errors">{{ form.title.errors }}</div>{% endif %}
+        </div>
+        
+        <div class="form-field">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {% if form.description.errors %}<div class="form-errors">{{ form.description.errors }}</div>{% endif %}
+        </div>
+
+        <div class="form-field">
+            {{ form.roles_responsibilities.label_tag }}
+            {{ form.roles_responsibilities }}
+            {% if form.roles_responsibilities.errors %}<div class="form-errors">{{ form.roles_responsibilities.errors }}</div>{% endif %}
+        </div>
+        
+        <div class="form-field">
+            {{ form.evaluation_criteria.label_tag }}
+            {{ form.evaluation_criteria }}
+            {% if form.evaluation_criteria.errors %}<div class="form-errors">{{ form.evaluation_criteria.errors }}</div>{% endif %}
+        </div>
+
+        <div class="form-field">
+            <label>{{ form.skills.label }}</label>
+            <div class="skills-checkbox-container">
+                {{ form.skills }}
+            </div>
+            {% if form.skills.errors %}<div class="form-errors">{{ form.skills.errors }}</div>{% endif %}
+        </div>
+
+        {# Change button text based on context #}
+        {% if interview %}
+            <button type="submit" class="btn-submit">Save Changes</button>
+        {% else %}
+            <button type="submit" class="btn-submit">Create Outline</button>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}

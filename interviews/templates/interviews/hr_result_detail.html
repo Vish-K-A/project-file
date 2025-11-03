@@ -1,0 +1,285 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Results: {{ session.candidate.username }}{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    
+    <div class="dashboard-header">
+        <div class="header-text">
+            <h2>Interview Results</h2>
+            <p class="dashboard-subtitle">
+                Candidate: <strong>{{ session.candidate.username }}</strong>
+                for <strong>{{ session.interview_outline.title }}</strong>
+            </p>
+        </div>
+        <div class="header-actions">
+            <a href="{% url 'hr-results-list' %}" class="cta-button-secondary">
+                Back to All Results
+            </a>
+        </div>
+    </div>
+
+    <div class="results-card summary-card">
+        <h3 class="card-section-title">Overall Summary</h3>
+        
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span class="summary-label">Overall Rating</span>
+                {% if session.overall_rating %}
+                    <span class="summary-value rating-a">{{ session.overall_rating|floatformat:1 }} / 10</span>
+                {% else %}
+                    <span class="summary-value rating-c">N/A</span>
+                {% endif %}
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Key Skills Match</span>
+                <div class="skills-list-container">
+                    {% for skill in session.skills_summary_json %}
+                        {% if skill.matched %}
+                            <span class="skill-tag">{{ skill.skill }}</span>
+                        {% else %}
+                            <span class="skill-tag skill-missing">{{ skill.skill }}</span>
+                        {% endif %}
+                    {% empty %}
+                        <p>No skill analysis available.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if session.overall_summary_text %}
+            <h4 class="summary-heading">AI Evaluation Summary</h4>
+            <p class="summary-text">
+                {{ session.overall_summary_text|linebreaks }}
+            </p>
+        {% endif %}
+    </div>
+
+    <div class="results-card">
+        <h3 class="card-section-title">Full Interview Breakdown</h3>
+        
+        {% for qa in all_questions %}
+        <div class="qa-block">
+            <h4 class="qa-question">
+                Question {{ forloop.counter }}: {{ qa.question_text }}
+            </h4>
+            
+            <div class="qa-answer-box">
+                <strong class="qa-label">Candidate's Answer:</strong>
+                <p class="qa-answer-text">
+                    {% if qa.answer %}
+                        {{ qa.answer|linebreaks }}
+                    {% else %}
+                        <em>Candidate did not provide an answer.</em>
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div class="qa-feedback-box">
+                <strong class="qa-label">AI Feedback (for HR):</strong>
+                <div class="feedback-content">
+                    {% if qa.feedback %}
+                        {{ qa.feedback|linebreaks }}
+                    {% else %}
+                        <em>No feedback was generated for this question.</em>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p class="no-results-text">No questions were found for this session.</p>
+        {% endfor %}
+
+    </div>
+</div>
+
+
+<style>
+    .results-container {
+        width: 90%;
+        max-width: 900px;
+        margin: 2rem auto;
+    }
+
+    /* Header */
+    .dashboard-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1.5rem;
+    }
+    .header-text h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 0.25rem;
+    }
+    .dashboard-subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .header-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-shrink: 0;
+    }
+    .cta-button-secondary {
+        display: block;
+        padding: 0.65rem 1.25rem;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        text-align: center;
+        font-size: 0.95rem;
+        border: 2px solid #ddd;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+    .cta-button-secondary:hover {
+        background-color: #e2e6ea;
+    }
+
+    /* Card Styles */
+    .results-card {
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        margin-bottom: 2rem;
+        padding: 2rem 2.5rem;
+    }
+    .card-section-title {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1rem;
+    }
+
+    /* Summary Card */
+    .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Single column on small screens */
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+    }
+    @media (min-width: 600px) {
+        .summary-grid {
+            grid-template-columns: 1fr 2fr; /* Two columns on larger screens */
+        }
+    }
+    .summary-item .summary-label {
+        font-size: 0.9rem;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+    .summary-item .summary-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #333;
+    }
+    .summary-item .summary-value.rating-a {
+        color: #28a745; /* Green */
+    }
+    .summary-item .summary-value.rating-c {
+        color: #777; /* Grey for N/A */
+    }
+    .summary-heading {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    .summary-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.6;
+    }
+    .skills-list-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .skill-tag {
+        display: inline-block;
+        background-color: #d4edda; /* Green */
+        color: #155724;
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    .skill-tag.skill-missing {
+        background-color: #f8d7da; /* Red */
+        color: #721c24;
+    }
+
+    /* Q&A Breakdown */
+    .qa-block {
+        margin-bottom: 2rem;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 1.5rem;
+    }
+    .qa-block:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .qa-question {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #222;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+    }
+    .qa-label {
+        display: block;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #444;
+        margin-bottom: 0.5rem;
+    }
+    .qa-answer-box {
+        background: #fdfdfd;
+        border: 1px solid #eee;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+    .qa-answer-text {
+        font-size: 1rem;
+        color: #333;
+        line-height: 1.6;
+        margin: 0;
+        font-style: italic;
+    }
+    
+    .qa-feedback-box {
+        background: #f9f9f9;
+        border: 1px solid #eee;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+    }
+    .feedback-content {
+        font-size: 0.95rem;
+        color: #444;
+        line-height: 1.6;
+    }
+    .no-results-text {
+        font-size: 1.1rem;
+        color: #555;
+        text-align: center;
+        padding: 2rem 0;
+    }
+</style>
+{% endblock %}

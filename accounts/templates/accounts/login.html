@@ -1,0 +1,65 @@
+{% extends "pages/base.html" %}
+
+
+{% block title %}{% if role == 'hr' %}HR Sign In{% else %}User Sign In{% endif %}{% endblock %}
+
+
+{% block content %}
+    <div class="form-container">
+        <form method="POST" novalidate>
+            {% csrf_token %}
+            <fieldset>
+                <legend class="form-title">
+                    Sign In as a {% if role == 'hr' %}HR Professional{% else %}Candidate{% endif %}
+                </legend>
+
+                <!-- This hidden field stores the role ('hr' or 'candidate') -->
+                {{ form.role.as_hidden }}
+
+                <!-- Display any form-wide errors (like 'Invalid email or password') -->
+                {% if form.non_field_errors %}
+                    <div class="form-errors form-field">
+                        {% for error in form.non_field_errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Email Field -->
+                <div class="form-field">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="form-errors">
+                            {% for error in form.email.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-field">
+                    {{ form.password.label_tag }}
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                        <div class="form-errors">
+                            {% for error in form.password.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+            </fieldset>
+            <div class="form-field">
+                <button class="btn-submit" type="submit">Sign In</button>
+            </div>
+        </form>
+        <div class="form-footer">
+            <small>
+                Don't Have an Account? <a href="{% url 'register' role %}">Sign Up</a>
+            </small>
+        </div>
+    </div>
+{% endblock %}

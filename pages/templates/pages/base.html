@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="stylesheet" type="text/css" href="{% static 'pages/css/main.css' %}">
+    
+    <title>{% if title %}{{ title }} - AI Interviewer{% else %}AI Interviewer{% endif %}</title>
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="utility-nav">
+            <div class="container">
+                <ul class="utility-nav-items">
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="logout-button">Logout</button>
+                        </form>
+                    {% else %}
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link">Login</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="{% url 'login' 'candidate' %}">For Candidates</a></li>
+                                <li><a href="{% url 'login' 'hr' %}">For HR</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link">Sign Up</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="{% url 'register' 'candidate' %}">For Candidates</a></li>
+                                <li><a href="{% url 'register' 'hr' %}">For HR</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+
+        <nav class="main-nav">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'pages-home' %}">AI Interviewer</a>
+                
+                <button class="nav-toggler" id="navToggler" aria-label="Toggle navigation">
+                    &#9776; 
+                </button>
+                
+                <ul class="main-nav-links" id="navLinks">
+                    <li><a href="{% url 'pages-features' %}">Features</a></li>
+                    <li><a href="{% url 'pages-how-it-works' %}">How It Works</a></li>
+                    <li><a href="{% url 'hr-dashboard' %}">For Companies</a></li>
+                    <li><a href="{% url 'candidate-dashboard' %}">For Candidates</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content container">
+
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'error' %}
+                    <div style="padding: 15px; margin-bottom: 20px; border: 1px solid #f5c6cb; border-radius: 4px; color: #721c24; background-color: #f8d7da;">
+                        {{ message }}
+                    </div>
+                {% elif message.tags == 'success' %}
+                    <div style="padding: 15px; margin-bottom: 20px; border: 1px solid #c3e6cb; border-radius: 4px; color: #155724; background-color: #d4edda;">
+                        {{ message }}
+                    </div>
+                {% else %}
+                    <div style="padding: 15px; margin-bottom: 20px; border: 1px solid #bee5eb; border-radius: 4px; color: #0c5460; background-color: #d1ecf1;">
+                        {{ message }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{% static 'pages/js/main.js' %}"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggler = document.getElementById('navToggler');
+            const navLinks = document.getElementById('navLinks');
+
+            navToggler.addEventListener('click', function() {
+                navLinks.classList.toggle('is-active');
+            });
+        });
+    </script>
+
+</body>
+</html>

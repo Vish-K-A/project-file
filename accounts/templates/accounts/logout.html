@@ -1,0 +1,16 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Logged Out{% endblock %}
+
+{% block content %}
+<div class="form-container" style="text-align: center;">
+    <h2>You have been successfully logged out.</h2>
+    <div class="form-footer" style="border-top: 1px solid #ccc; padding-top: 15px; margin-top: 20px;">
+        <small>
+            <p>Log back in as a:</p>
+            <a href="{% url 'login' 'candidate' %}" style="margin-right: 15px;">Candidate</a> | 
+            <a href="{% url 'login' 'hr' %}" style="margin-left: 15px;">HR Professional</a>
+        </small>
+    </div>
+</div>
+{% endblock %}

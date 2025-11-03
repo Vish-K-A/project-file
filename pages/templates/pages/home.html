@@ -1,0 +1,101 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Welcome - AI Interviewer{% endblock %}
+
+{% block content %}
+
+<style>
+    
+
+    .hero-section {
+        text-align: center;
+        padding: 80px 20px;
+        background-color: #f9f9f9; 
+        border-radius: 8px;
+        margin-top: 30px; 
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-title {
+        
+        font-size: 2.8rem; 
+        font-weight: 700;
+        color: #222; 
+        margin-bottom: 15px;
+    }
+
+    .hero-subtitle {
+        /* Styles the descriptive text */
+        font-size: 1.25rem; /* 20px */
+        color: #555; /* Medium grey for contrast */
+        max-width: 600px; /* Keeps the line length readable */
+        margin: 0 auto 30px auto; /* Centers the text block */
+    }
+
+    /* ========================================
+       Call-to-Action (CTA) Button Styles
+       ======================================== */
+
+    .button-group {
+        /* Aligns the buttons */
+        display: flex;
+        justify-content: center;
+        gap: 20px; /* Adds space *between* the buttons */
+        flex-wrap: wrap; /* Lets buttons stack on small screens */
+    }
+
+    /* Base styles for BOTH buttons */
+    .cta-button-primary,
+    .cta-button-secondary {
+        display: inline-block;
+        padding: 12px 28px;
+        font-size: 1rem; /* 16px */
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 2px solid transparent; /* Used for hover effects */
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    
+    .cta-button-primary {
+        background-color: #333; 
+        color: #ffffff;
+    }
+
+    .cta-button-primary:hover {
+        background-color: #000000; 
+        transform: translateY(-2px); 
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    
+    .cta-button-secondary {
+        background-color: #f8f9fa; 
+        color: #333; 
+        border: 2px solid #ddd; 
+    }
+
+    .cta-button-secondary:hover {
+        background-color: #e2e6ea; 
+        border-color: #bbb;
+        transform: translateY(-2px); 
+    }
+
+</style>
+
+<div class="hero-section">
+    <h1 class="hero-title">Welcome to the AI Interviewer</h1>
+    <p class="hero-subtitle">
+        Streamline your hiring with intelligent, automated interviews powered by Google Gemini.
+    </p>
+    
+    <div class="button-group">
+        <a href="{% url 'pages-features' %}" class="cta-button-primary">View Features</a>
+        <a href="{% url 'pages-how-it-works' %}" class="cta-button-secondary">Learn How It Works</a>
+    </div>
+</div>
+
+{% endblock %}

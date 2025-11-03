@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Database
+db.sqlite3
+datadump.json
+
+# Python cache & packages
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Django static/media
+staticfiles/
+media/
+
+# IDE & OS
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+.zip

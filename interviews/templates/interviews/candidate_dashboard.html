@@ -1,0 +1,222 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>My Interview Dashboard</h2>
+        <p class="dashboard-subtitle">Here are your available and in-progress interviews.</p>
+    </div>
+
+    {% if interviews_with_status %}
+        <div class="interview-list">
+            {% for item in interviews_with_status %}
+                <div class="interview-card">
+                    <div class="card-content">
+                        <h3 class="card-title">{{ item.interview.title }}</h3>
+                        <p class="card-description">{{ item.interview.description|truncatewords:25 }}</p>
+
+                        <div class="card-status-wrapper">
+                            {% if item.session %}
+                                {% if item.session.status == 'completed' %}
+                                    <span class="status-badge status-completed">{{ item.session.get_status_display }}</span>
+                                {% else %}
+                                    <span class="status-badge status-in-progress">{{ item.session.get_status_display }}</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="status-badge status-not-started">Not Started</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        {% if item.session %}
+                            {% if item.session.status == 'completed' %}
+                                <a href="{% url 'interview-room' session_pk=item.session.pk %}" class="cta-button-secondary">
+                                    View Results
+                                </a>
+                            {% else %}
+                                <a href="{% url 'interview-room' session_pk=item.session.pk %}" class="cta-button-resume">
+                                    Resume Interview
+                                </a>
+                            {% endif %}
+                        {% else %}
+                            <a href="{% url 'interview-start' pk=item.interview.pk %}" class="cta-button-primary">
+                                Start Interview
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-dashboard">
+            <h3>No interviews available</h3>
+            <p>There are no interview outlines available at this time. Please check back later.</p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .dashboard-container {
+        width: 90%;
+        max-width: 900px;
+        margin: 2rem auto;
+    }
+
+    .dashboard-header {
+        margin-bottom: 2.5rem;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1.5rem;
+    }
+    .dashboard-header h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 0.25rem;
+    }
+    .dashboard-subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+
+    .interview-list {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    /* Card Styling */
+    .interview-card {
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1.5rem 2rem;
+        display: flex;
+        flex-wrap: wrap; /* Allow wrapping on small screens */
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .interview-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    .card-content {
+        flex-basis: 60%; /* Take up ~60% of the width */
+        flex-grow: 1;
+    }
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    .card-description {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    /* Status Badges */
+    .card-status-wrapper {
+        margin-top: 1rem;
+    }
+    .status-badge {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    .status-not-started {
+        background-color: #e9ecef; /* Grey */
+        color: #495057;
+    }
+    .status-in-progress {
+        background-color: #fff3cd; /* Yellow */
+        color: #856404;
+    }
+    .status-completed {
+        background-color: #d4edda; /* Green */
+        color: #155724;
+    }
+
+    /* Card Actions (Buttons) */
+    .card-actions {
+        display: flex;
+        flex-direction: column; 
+        gap: 0.5rem;
+        min-width: 170px; /* Ensures buttons have space */
+        text-align: center;
+        flex-shrink: 0;
+        margin-left: 1rem; /* Space between content and button */
+    }
+    
+    /* Base Button Style */
+    .cta-button-primary,
+    .cta-button-secondary,
+    .cta-button-resume {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        text-align: center;
+        font-size: 0.95rem;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+    
+    /* Primary (Start) Button */
+    .cta-button-primary {
+        background-color: #333;
+        color: white;
+    }
+    .cta-button-primary:hover {
+        background-color: #000;
+    }
+
+    /* Secondary (View Results) Button */
+    .cta-button-secondary {
+        background-color: #f8f9fa;
+        color: #333;
+        border-color: #ddd;
+    }
+    .cta-button-secondary:hover {
+        background-color: #e2e6ea;
+    }
+    
+    /* Resume Button (Unique color) */
+    .cta-button-resume {
+        background-color: #4b4b4d; /* Using blue to indicate "in-progress" */
+        color: white;
+    }
+    .cta-button-resume:hover {
+        background-color: #464646;
+    }
+
+    /* Empty State */
+    .empty-dashboard {
+        text-align: center;
+        padding: 4rem 2rem;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+    }
+    .empty-dashboard h3 {
+        font-size: 1.5rem;
+        color: #333;
+    }
+    .empty-dashboard p {
+        font-size: 1.1rem;
+        color: #555;
+    }
+
+</style>
+{% endblock %}

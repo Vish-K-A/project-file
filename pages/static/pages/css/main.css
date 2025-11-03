@@ -1,0 +1,451 @@
+/* --- 1. General Body & Reset Styles --- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+}
+a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+/* --- 2. Layout Styles --- */
+.container {
+    width: 100%;
+    max-width: 1140px;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* --- 3. Header & Navigation --- */
+.site-header {
+    width: 100%;
+}
+
+/* Top Utility Navigation */
+.utility-nav {
+    background-color: #f8f9fa;
+    padding: 0.5rem 0;
+}
+.utility-nav .container {
+    display: flex;
+    justify-content: flex-end;
+}
+.utility-nav-items {
+    display: flex;
+    align-items: center;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+}
+.utility-nav-items a {
+    padding: 0 0.75rem;
+    color: #555;
+}
+
+/* Main Navigation */
+.main-nav {
+    background-color: #343a40;
+    border-radius: 10px;
+    padding: 0.75rem 0;
+}
+.main-nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar-brand {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-right: 1rem;
+}
+.main-nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.main-nav-links a {
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0.5rem 1rem;
+    transition: color 0.15s ease-in-out;
+}
+.main-nav-links a:hover {
+    color: #fff;
+}
+.nav-toggler {
+    display: none;
+}
+
+/* --- Dropdown Menu Styling (This section was missing) --- */
+.nav-item.dropdown {
+    position: relative;
+    display: inline-block;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.dropdown-menu li a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+.dropdown-menu li a:hover {
+    background-color: #f1f1f1;
+}
+.nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+
+/* --- 4. Main Content & Page-Specific Styles --- */
+.main-content {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+}
+
+/* Alert Message Styles */
+.alert {
+    position: relative;
+    padding: 1rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+}
+.alert-success {
+    color: #0f5132; background-color: #d1e7dd; border-color: #badbcc;
+}
+.alert-info {
+    color: #055160; background-color: #cff4fc; border-color: #b6effb;
+}
+.alert-warning {
+    color: #664d03; background-color: #fff3cd; border-color: #ffecb5;
+}
+.alert-danger {
+    color: #842029; background-color: #f8d7da; border-color: #f5c2c7;
+}
+
+/* "How It Works" Page Styles */
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+.page-header p {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+.benefits-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 50px;
+}
+.benefit-card {
+    flex-basis: 400px;
+    background-color: #ffffff;
+    border: 3px solid #423f3f;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    color: #212529;
+}
+.benefit-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+.card-icon {
+    margin-bottom: 1rem;
+}
+.benefit-card h2 {
+    margin-bottom: 0.5rem;
+}
+.card-subtitle {
+    color: #6c757d;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+.benefit-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+.benefit-card ul li {
+    padding: 0.5rem 0;
+    padding-left: 25px;
+    background-image: url('https://storage.googleapis.com/gemini-prod-ui-static-files/526715e212f17d740268688a22a36b8c');
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 16px;
+}
+.btn-signup {
+    display: inline-block;
+    background-color: #2f3134;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+.btn-signup:hover {
+    background-color: #0d0d0d;
+    color: #fff;
+}
+
+/* --- 5. Responsive Styles for Mobile --- */
+@media (max-width: 768px) {
+    .main-nav .container {
+        flex-wrap: wrap;
+    }
+    .nav-toggler {
+        display: block;
+        padding: 0.25rem 0.75rem;
+        font-size: 1.25rem;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 0.25rem;
+        color: white;
+        cursor: pointer;
+    }
+    .main-nav-links {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.5rem;
+    }
+    .main-nav-links.is-active {
+        display: flex;
+    }
+}
+
+/* --- 6. Form Styling --- */
+
+/* Main container for forms like sign-up and login */
+.form-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.form-title {
+    font-size: 1.75rem;
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Container for each label-input pair */
+.form-field {
+    margin-bottom: 1.25rem;
+}
+
+/* Styling for text, email, and password inputs */
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+/* Special styling for the radio select buttons for "Role" */
+.form-field #id_role {
+    list-style: none;
+    padding: 0;
+}
+.form-field #id_role li {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #343a40;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #495057;
+}
+
+/* Styling for error messages */
+.form-errors small {
+    color: #dc3545;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+/* "Already have an account?" link section */
+.form-footer {
+    border-top: 1px solid #dee2e6;
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Style for the logout button to make it look like a nav link */
+.logout-button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit; /* Inherit font from parent */
+    color: inherit; /* Inherit color from parent */
+    cursor: pointer;
+    text-decoration: none; /* Looks like a link */
+    display: inline;
+    appearance: none; /* Remove browser-specific styling */
+}
+
+/* Optional: Add a hover effect to mimic other links */
+.logout-button:hover {
+    text-decoration: underline;
+    /* You can also add a specific color on hover if you like */
+    /* color: #some-color; */
+}
+
+
+/* --- 6. Form Styling (Additions & Refinements) --- */
+
+/* Add a subtitle for context below the main form title */
+.form-subtitle {
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+    color: #6c757d;
+}
+
+/* A more generic .form-control class is better than targeting individual inputs. 
+  Your forms.py already adds this class, so this will style text inputs and textareas. 
+*/
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+/* You can replace the old input styling with the .form-control class for consistency */
+/* .form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="password"] { ... } 
+*/
+
+.form-control:focus {
+    color: #212529;
+    background-color: #fff;
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* --- Specific styles for the Interview Outline Form --- */
+
+/* Container for the 'skills' checkboxes */
+.skills-checkbox-container {
+    max-height: 200px; /* Limits height, making long lists scrollable */
+    overflow-y: auto;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 1rem;
+    background-color: #fff; /* White background to stand out from form container */
+}
+
+/* The <ul> that Django generates for CheckboxSelectMultiple */
+.skills-checkbox-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    /* Use CSS columns for a neat layout on wider screens */
+    column-count: 2;
+    column-gap: 1rem;
+}
+
+/* On smaller screens, stack the checkboxes in a single column */
+@media (max-width: 576px) {
+    .skills-checkbox-container ul {
+        column-count: 1;
+    }
+}
+
+/* The <li> for each checkbox item */
+.skills-checkbox-container li {
+    padding: 0.25rem 0;
+}
+
+/* The <label> inside each <li> */
+.skills-checkbox-container label {
+    display: inline-flex;  /* Align checkbox and text nicely */
+    align-items: center;
+    font-weight: normal;   /* Override the default bold label style */
+    cursor: pointer;
+    margin-bottom: 0;      /* Remove bottom margin for cleaner alignment */
+}
+
+/* The <input type="checkbox"> itself */
+.skills-checkbox-container input[type="checkbox"] {
+    margin-right: 0.75rem; /* Space between checkbox and text */
+    /* Optional: Make checkboxes slightly larger and easier to click */
+    width: 1.15em;
+    height: 1.15em;
+}
+
+/* Refined style for error messages */
+.form-errors {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+}

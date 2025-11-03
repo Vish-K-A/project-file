@@ -1,0 +1,186 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Candidate Results{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-text">
+            <h2>Completed Candidate Interviews</h2>
+            <p class="dashboard-subtitle">Review the results and AI-powered feedback for each candidate.</p>
+        </div>
+        <div class="header-actions">
+            <a href="{% url 'hr-dashboard' %}" class="cta-button-secondary">
+                Back to Outlines
+            </a>
+        </div>
+    </div>
+
+    {% if sessions %}
+        <div class="interview-list">
+            {% for session in sessions %}
+                <div class="interview-card">
+                    <div class="card-content">
+                        <h3 class="card-title">{{ session.candidate.username }}</h3>
+                        <p class="card-description">
+                            Interview: <strong>{{ session.interview_outline.title }}</strong>
+                        </p>
+                        <small class="card-date">Completed on: {{ session.completed_at|date:"d M Y" }}</small>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{% url 'hr-result-detail' session_pk=session.pk %}" class="cta-button-primary">
+                            View Results
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-dashboard">
+            <h3>No results found</h3>
+            <p>No candidates have completed any of your interviews yet.</p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .dashboard-container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 2rem auto;
+    }
+
+    /* Header */
+    .dashboard-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1.5rem;
+    }
+    .header-text h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 0.25rem;
+    }
+    .dashboard-subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .header-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-shrink: 0;
+    }
+
+    /* Button Styles */
+    .cta-button-primary,
+    .cta-button-secondary {
+        display: block;
+        width: 100%;
+        padding: 0.65rem 1.25rem;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        text-align: center;
+        font-size: 0.95rem;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+        cursor: pointer;
+    }
+    
+    .cta-button-primary {
+        background-color: #333;
+        color: white;
+    }
+    .cta-button-primary:hover {
+        background-color: #000;
+    }
+
+    .cta-button-secondary {
+        background-color: #f8f9fa;
+        color: #333;
+        border-color: #ddd;
+    }
+    .cta-button-secondary:hover {
+        background-color: #e2e6ea;
+    }
+
+    /* Card List */
+    .interview-list {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .interview-card {
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1.5rem 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .interview-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    
+    .card-content {
+        flex-basis: 60%;
+        flex-grow: 1;
+    }
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    .card-description {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 0.75rem;
+    }
+    .card-date {
+        font-size: 0.9rem;
+        color: #777;
+    }
+
+    .card-actions {
+        display: flex;
+        flex-direction: column; 
+        gap: 0.75rem;
+        min-width: 170px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    /* Empty State */
+    .empty-dashboard {
+        text-align: center;
+        padding: 4rem 2rem;
+        background-color: #f9f9f9;
+        border: 1px dashed #ddd;
+        border-radius: 8px;
+    }
+    .empty-dashboard h3 {
+        font-size: 1.5rem;
+        color: #333;
+    }
+    .empty-dashboard p {
+        font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}

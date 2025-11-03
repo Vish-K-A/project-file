@@ -1,0 +1,42 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}How It Works{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>How It Works</h1>
+        <p>A streamlined interview experience for both hiring managers and candidates.</p>
+    </div>
+
+    <div class="benefits-grid">
+
+        <div class="benefit-card">
+            <div class="card-icon">
+            </div>
+            <h2>For HR Professionals</h2>
+            <p class="card-subtitle">Streamline Your Hiring Process</p>
+            <ul>
+                <li>Automate initial screening interviews.</li>
+                <li>Receive unbiased, data-driven candidate reports.</li>
+                <li>Customize interview questions for any role.</li>
+                <li>Reduce time-to-hire significantly.</li>
+            </ul>
+            <a href="{% url 'register' 'hr' %}" class="btn-signup">Sign Up for Free</a>
+        </div>
+
+        <div class="benefit-card">
+            <div class="card-icon">
+             </div>
+            <h2>For Candidates</h2>
+            <p class="card-subtitle">Ace Your Next Interview</p>
+            <ul>
+                <li>Practice with realistic, AI-generated questions.</li>
+                <li>Get instant, private feedback on your answers.</li>
+                <li>Build confidence in a stress-free environment.</li>
+                <li>Showcase your skills effectively.</li>
+            </ul>
+            <a href="{% url 'register' 'candidate' %}" class="btn-signup">Sign Up for Free</a>
+        </div>
+
+    </div>
+{% endblock %}

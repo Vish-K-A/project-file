@@ -1,0 +1,109 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Interview Completed{% endblock %}
+
+{% block content %}
+
+<meta httpequiv="refresh" content="5;url={% url 'candidate-dashboard' %}">
+
+<div class="completed-container">
+    <div class="completion-card">
+        
+        <svg class="completion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+
+        <h1 class="completion-title">Interview Completed!</h1>
+        
+        <p class="completion-subtitle">
+            Thank you for your time, {{ request.user.username }}.
+        </p>
+
+        <div class="summary-box">
+            <p>Your responses have been successfully submitted for review.</p>
+            <p>You will be redirected to your dashboard shortly.</p>
+        </div>
+
+        <div class="button-wrapper">
+            <a href="{% url 'candidate-dashboard' %}" class="cta-button-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .completed-container {
+        width: 90%;
+        max-width: 700px;
+        margin: 3rem auto;
+        text-align: center;
+    }
+    
+    .completion-card {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ddd;
+    }
+    
+    .completion-icon {
+        width: 60px;
+        height: 60px;
+        color: #28a745; /* Green for success */
+        margin-bottom: 1.5rem;
+    }
+
+    .completion-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 0.5rem;
+    }
+
+    .completion-subtitle {
+        font-size: 1.25rem;
+        color: #555;
+        margin-bottom: 2rem;
+    }
+
+    .summary-box {
+        background: #f9f9f9;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 2.5rem;
+        border: 1px solid #eee;
+    }
+    
+    .summary-box p {
+        font-size: 1.1rem;
+        color: #444;
+        line-height: 1.6;
+        margin: 0.5rem 0;
+    }
+
+    .button-wrapper {
+        text-align: center;
+    }
+
+    /* Consistent Button Style */
+    .cta-button-secondary {
+        display: inline-block;
+        padding: 0.75rem 1.75rem;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        text-align: center;
+        font-size: 1rem;
+        border: 2px solid #ddd;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+    .cta-button-secondary:hover {
+        background-color: #e2e6ea;
+        border-color: #bbb;
+    }
+</style>
+{% endblock %}

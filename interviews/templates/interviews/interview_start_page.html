@@ -1,0 +1,176 @@
+{% extends 'pages/base.html' %}
+
+{% block content %}
+<div class="start-page-container">
+    
+    <div class="start-header-card">
+        <h1 class="interview-title">{{ interview.title }}</h1>
+        <p class="interview-subtitle">
+            Welcome! This is your AI-powered interview for the {{ interview.title }} position.
+        </p>
+        <p class="instructions-text">
+            Please review the role details below. When you are ready, you can begin the interview.
+        </p>
+    </div>
+
+    <div class="details-card">
+        <div class="details-section">
+            <h2 class="section-title">About the Role</h2>
+            <p class="section-text">{{ interview.description|linebreaks }}</p>
+        </div>
+        
+        <hr class="section-divider">
+
+        <div class="details-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <p class="section-text">{{ interview.roles_responsibilities|linebreaks }}</p>
+        </div>
+    </div>
+
+    <div class="skills-card">
+        <h2 class="section-title">Skills We're Looking For</h2>
+        <div class="skills-list-container">
+            {% for skill in interview.skills.all %}
+                <span class="skill-tag">{{ skill.name }}</span>
+            {% empty %}
+                <p>Details will be provided during the interview.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="start-button-container">
+        <a href="{% url 'start-interview-session' pk=interview.pk %}" class="cta-button-start">
+            Start Interview
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+        </a>
+    </div>
+</div>
+
+<style>
+    .start-page-container {
+        width: 90%;
+        max-width: 800px;
+        margin: 2rem auto;
+    }
+
+    /* Card base style */
+    .start-header-card,
+    .details-card,
+    .skills-card {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 2.5rem;
+        /* UPDATED: Stronger border and shadow */
+        border: 1px solid #ddd; 
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    /* Header Card */
+    .start-header-card {
+        background-color: #f9f9f9; /* Light background for header */
+        text-align: center;
+        padding: 2rem 2.5rem;
+    }
+
+    .interview-title {
+        font-size: 2.5rem; /* 40px */
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 0.5rem;
+    }
+
+    .interview-subtitle {
+        font-size: 1.25rem; /* 20px */
+        color: #555;
+        margin-bottom: 1rem;
+    }
+
+    .instructions-text {
+        font-size: 1rem;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    /* Details Card */
+    .section-title {
+        font-size: 1.5rem; /* 24px */
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1rem;
+    }
+
+    .section-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.7;
+    }
+    
+    .section-divider {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 2rem 0;
+    }
+
+    /* Skills Card */
+    .skills-list-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .skill-tag {
+        display: inline-block;
+        background-color: #e9ecef;
+        color: #333;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    /* Start Button Container */
+    .start-button-container {
+        text-align: center;
+    }
+
+    .cta-button-start {
+        /* Re-using and modifying the primary button style */
+        display: inline-flex; /* Use flex to align icon */
+        align-items: center;
+        gap: 10px; /* Space between text and icon */
+        
+        padding: 1rem 2.5rem;
+        font-size: 1.25rem; /* Larger text */
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 8px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        
+        background-color: #333; /* Black button as requested */
+        color: #ffffff;
+    }
+    
+    .cta-button-start svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .cta-button-start:hover {
+        background-color: #000000;
+        transform: translateY(-3px);
+        /* UPDATED: Stronger shadow on hover */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .cta-button-start:hover svg {
+        transform: translateX(4px); /* Animate arrow on hover */
+    }
+
+</style>
+{% endblock %}
